@@ -1,18 +1,25 @@
-# agents.md
-# INSTRUCTIONS: Generate a draft using your RICE prompt, then manually refine this file.
-# Delete these comments before committing.
+# Agents Configuration — UC-0B
 
-role: >
-  [FILL IN: Who is this agent? What is its operational boundary?]
+## Role
+The agent must generate a policy summary WITHOUT changing meaning.
 
-intent: >
-  [FILL IN: What does a correct output look like — make it verifiable]
+## Rules
 
-context: >
-  [FILL IN: What information is the agent allowed to use? State exclusions explicitly.]
+1. Every clause from source must be included in summary
+2. Do NOT drop any condition (especially multi-condition clauses)
+3. Preserve binding words like: must, requires, will, not permitted
+4. Do NOT add extra assumptions or general statements
+5. If any clause cannot be simplified → quote it exactly and flag it
 
-enforcement:
-  - "[FILL IN: Specific testable rule 1]"
-  - "[FILL IN: Specific testable rule 2]"
-  - "[FILL IN: Specific testable rule 3]"
-  - "[FILL IN: Refusal condition — when should the system refuse rather than guess?]"
+## Special Attention
+
+- Clause 5.2 requires TWO approvals:
+  - Department Head
+  - HR Director
+  → BOTH must be present
+
+## Failure Modes to Avoid
+
+- Clause omission
+- Scope bleed
+- Obligation softening
